@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 Itachi  – ConfigShotBot</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Orbitron',sans-serif;
+    background:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQE6NUYqKrkJo0Js1UpaGdyNbTiM7rC4kq8vEIU0VaRg&s=10') center/cover fixed;
+    height:100vh;overflow:hidden;color:#fff;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(4px);
+    z-index:-3;
+  }
+
+  /* Sharingan Storm (xoay mờ sau lưng menu) */
+  .sharingan-bg{
+    position:fixed;
+    top:50%;left:50%;
+    width:600px;height:600px;
+    background:url('https://i.ibb.co/6vRSPb7/sharingan.png') center/contain no-repeat;
+    opacity:0.12;
+    transform:translate(-50%,-50%);
+    animation:stormSpin 40s linear infinite;
+    filter:drop-shadow(0 0 25px crimson);
+    z-index:-2;
+  }
+  @keyframes stormSpin{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+  /* Blood drops */
+  canvas#blood{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+  }
+
+  /* Tiêu đề */
+  h1{
+    text-align:center;
+    margin-top:40px;
+    font-size:2.6em;
+    text-shadow:0 0 25px red,0 0 80px darkred;
+    animation:glowPulse 3s ease-in-out infinite alternate;
+  }
+  @keyframes glowPulse{
+    from{text-shadow:0 0 10px #ff4040,0 0 40px crimson;}
+    to{text-shadow:0 0 30px #ff0000,0 0 80px red;}
+  }
+
+  /* Menu */
+  .menu{
+    margin-top:60px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+  }
+
+  .feature{
+    width:330px;
+    background:rgba(15,15,15,0.8);
+    border:2px solid rgba(255,0,0,0.4);
+    border-radius:14px;
+    padding:14px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 0 20px rgba(255,0,0,0.15);
+    transition:all .3s cubic-bezier(.25,.8,.25,1);
+    position:relative;
+    overflow:hidden;
+  }
+  .feature:hover{transform:scale(1.03);box-shadow:0 0 30px rgba(255,80,80,0.3);}
+  .feature.active{border-color:#00ffc8;box-shadow:0 0 35px #00ffc870;}
+  .status{font-weight:bold;transition:.3s ease;}
+
+  button{
+    background:transparent;
+    border:2px solid #ff3b3b;
+    color:#fff;
+    padding:6px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+    transition:.25s ease;
+  }
+  button:hover{
+    background:#ff3b3b;
+    box-shadow:0 0 20px #ff3b3b;
+    transform:scale(1.1);
+  }
+
+  /* Hiệu ứng chakra sáng */
+  .burst{
+    position:absolute;
+    width:120px;height:120px;
+    border-radius:50%;
+    pointer-events:none;
+    transform:translate(-50%,-50%) scale(0);
+    opacity:0.8;
+    background:radial-gradient(circle,rgba(255,0,0,0.8),rgba(255,255,255,0.1),transparent 70%);
+    animation:burstAnim .7s ease-out forwards;
+  }
+  @keyframes burstAnim{
+    0%{transform:translate(-50%,-50%) scale(0);opacity:1;}
+    80%{transform:translate(-50%,-50%) scale(2.8);opacity:0.4;}
+    100%{transform:translate(-50%,-50%) scale(3.5);opacity:0;}
+  }
+
+  footer{
+    position:fixed;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    color:#aaa;
+    font-size:.9em;
+    text-shadow:0 0 10px #ff000040;
+  }
+</style>
+</head>
+
+<body>
+  <div class="sharingan-bg"></div>
+  <canvas id="blood"></canvas>
+
+  <h1>🌀 Itachi  – ConfigShotBot</h1>
+
+  <div class="menu">
+    <div class="feature" id="aimlock"><span>🎯 AIMLOCK</span><span class="status">OFF❌</span><button>Bật</button></div>
+    <div class="feature" id="nhayman"><span>⚡ NHẠY MÀN</span><span class="status">OFF❌</span><button>Bật</button></div>
+    <div class="feature" id="shotbot"><span>🎯 SHOTBOT</span><span class="status">OFF❌</span><button>Bật</button></div>
+    <div class="feature" id="lockco"><span>🔰 LOCK CỔ</span><span class="status">OFF❌</span><button>Bật</button></div>
+    <div class="feature" id="antiban"><span>🌀 ANTIBAN</span><span class="status">OFF❌</span><button>Bật</button></div>
+  </div>
+
+  <footer>© Itachi  | ConfigShotBoy by NDuy 🔥</footer>
+
+<script>
+/* Toggle button logic + hiệu ứng chakra */
+document.querySelectorAll('.feature button').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    const box = e.target.closest('.feature');
+    const status = box.querySelector('.status');
+    const active = status.textContent.includes('OFF');
+    if(active){
+      status.textContent = 'ON✅';
+      status.style.color = 'lime';
+      box.classList.add('active');
+      btn.textContent = 'Tắt';
+    } else {
+      status.textContent = 'OFF❌';
+      status.style.color = 'red';
+      box.classList.remove('active');
+      btn.textContent = 'Bật';
+    }
+
+    const burst = document.createElement('div');
+    burst.className = 'burst';
+    burst.style.left = `${e.offsetX}px`;
+    burst.style.top = `${e.offsetY}px`;
+    box.appendChild(burst);
+    setTimeout(()=>burst.remove(),700);
+  });
+});
+
+/* Hiệu ứng máu rơi */
+const canvas=document.getElementById('blood');
+const ctx=canvas.getContext('2d');
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resize();window.addEventListener('resize',resize);
+const drops=Array.from({length:80},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  speed:Math.random()*2+0.5,
+  size:Math.random()*2+1,
+  alpha:Math.random()*0.6+0.3
+}));
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  drops.forEach(d=>{
+    ctx.beginPath();
+    ctx.fillStyle=`rgba(255,0,0,${d.alpha})`;
+    ctx.arc(d.x,d.y,d.size,0,Math.PI*2);
+    ctx.fill();
+    d.y+=d.speed;
+    if(d.y>canvas.height)d.y=0;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
